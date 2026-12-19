@@ -18,8 +18,8 @@ importers:
         specifier: ^1.4.0
         version: 1.4.0
       '@dskripchenko/ui':
-        specifier: ^1.15.0
-        version: 1.15.0(vue@3.5.48(typescript@6.0.3))
+        specifier: ^1.67.3
+        version: 1.67.3(vue@3.5.48(typescript@6.0.3))
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
@@ -247,8 +247,16 @@ packages:
     resolution: {integrity: sha512-5IF96MS+QKkEZNecMwRBw0IFmFqLh9tJ5q084R0rLAidmjlxXXahZr5QvUwkIcO2Omo4k/O8vcY06m8vndj93A==}
     engines: {node: '>=20'}
 
-  '@dskripchenko/ui@1.15.0':
-    resolution: {integrity: sha512-yxJkIz4Zf1W11O3wLzhAKfHczudmlH4GGPpG2/ZBnm+p/09Ul2udI0oz2KffyB94ZQiHVyBUOpdG5NGpQ2UzCg==}
+  '@dskripchenko/math@0.1.1':
+    resolution: {integrity: sha512-UyqMGMrDqpo2j/WzookwUT/Xi6yiPpLGzu1zutzq6luN4/JhFlW0Jv2J68WS9coDGrqgB7REhQ6M/ZQceV9IGA==}
+    engines: {node: '>=20'}
+
+  '@dskripchenko/syntax@0.4.1':
+    resolution: {integrity: sha512-da8l9z7h01QmOPKrFj9QXcsvTwPF7IAOgI11GJIHoga0Eobo64nGyP7gBlWHMNaEXNidGEO4ynkA32GyWH9Tdg==}
+    engines: {node: '>=20'}
+
+  '@dskripchenko/ui@1.67.3':
+    resolution: {integrity: sha512-sCq5FHIwq/NZFW/WYN8l53kmuiMyXDJo/HHriYzqlE7xrrA5al3oM+tpHG+nQxug0LS55BQcr/jOKzrhPWVbwQ==}
     engines: {node: '>=20'}
     peerDependencies:
       vue: ^3.4.0
@@ -2118,8 +2126,14 @@ snapshots:
 
   '@dskripchenko/diagrams@1.4.0': {}
 
-  '@dskripchenko/ui@1.15.0(vue@3.5.48(typescript@6.0.3))':
+  '@dskripchenko/math@0.1.1': {}
+
+  '@dskripchenko/syntax@0.4.1': {}
+
+  '@dskripchenko/ui@1.67.3(vue@3.5.48(typescript@6.0.3))':
     dependencies:
+      '@dskripchenko/math': 0.1.1
+      '@dskripchenko/syntax': 0.4.1
       lucide-vue-next: 0.460.0(vue@3.5.48(typescript@6.0.3))
       vue: 3.5.48(typescript@6.0.3)
 
