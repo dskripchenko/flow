@@ -4,7 +4,7 @@
  * the selection tools for several nodes, the graph settings for none.
  * Every edit is a command; typing in one field merges into one undo step.
  */
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watchPostEffect, type ComponentPublicInstance } from 'vue'
 import { UidAlert, UidButton, UidFormField, UidInput, UidSelect, UidSwitch, UidTextarea } from '@dskripchenko/ui'
 import {
   AlignCenterVertical,
@@ -87,6 +87,15 @@ const targetOptions = computed(() =>
     .map((n) => ({ value: n.id, label: n.label || props.labels.types[n.type] || n.id })),
 )
 const nodeLabel = (id: string) => props.graph.nodes.find((n) => n.id === id)?.label ?? id
+
+// @dskripchenko/ui before 1.31.2 puts an aria-label given to UidSelect on its wrapper,
+// where it names nothing; the element with role="combobox" is the one that needs it.
+// Later versions forward it there themselves, and this sets the same value.
+const connectRef = ref<ComponentPublicInstance | null>(null)
+watchPostEffect(() => {
+  const root = connectRef.value?.$el as Element | null | undefined
+  root?.querySelector?.('[role="combobox"]')?.setAttribute('aria-label', props.labels.addTransition)
+})
 
 function patchNode(patch: Record<string, unknown>, field?: string): void {
   if (!node.value || isLocked.value) return
@@ -324,6 +333,7 @@ defineExpose({
         </UidButton>
         <UidSelect
           v-if="!isLocked && !registry.get(node.type)?.noOutgoing"
+          ref="connectRef"
           class="fl-props__connect"
           :options="targetOptions"
           :model-value="''"
