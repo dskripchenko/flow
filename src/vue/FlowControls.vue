@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** The zoom/fit/minimap bar in the canvas corner, on kit buttons. */
 import { UidButton, UidTooltip } from '@dskripchenko/ui'
-import { Map as MapIcon, Maximize, Minus, Plus } from 'lucide-vue-next'
+import { LocateFixed, Map as MapIcon, Minus, Plus } from 'lucide-vue-next'
 import type { FlowLabels } from './labels'
 
 defineProps<{ labels: FlowLabels; zoom: number; minimap: boolean }>()
@@ -67,7 +67,7 @@ const emit = defineEmits<{
       <UidButton
         size="sm"
         variant="ghost"
-        :icon="Maximize"
+        :icon="LocateFixed"
         :aria-label="labels.fit"
         class="fl-controls__fit"
         @click="emit('fit')"
